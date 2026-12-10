@@ -1,0 +1,146 @@
+PING - IT Service Desk Management System
+Project Summary & Complete Academic Curriculum Mapping
+
+====================================================
+1. USER ROLES & ACCESS LEVELS
+====================================================
+The system supports three distinct user roles:
+
+1. Employee (End User)
+   - The standard corporate user who submits tickets for hardware, software, or network assistance.
+   - Access: Create requests, view request status, track progress, add public comments.
+
+2. Agent (Service Desk Support)
+   - The IT support specialist responsible for resolving assigned tickets.
+   - Access: View assigned ticket queue, accept new tickets, update status and priority, write public comments and private internal work notes, perform fast lookups.
+
+3. Admin (System Administrator)
+   - The platform manager with complete governance.
+   - Access: User management (agents & employees), Service Catalog management (categories & request types), automated ticket assignment, and system reporting.
+
+====================================================
+2. MODULES & PAGES BY USER ROLE
+====================================================
+
+----------------------------------------------------
+A. Authentication Module (All Users)
+----------------------------------------------------
+- index.php: The main application router. Redirects authenticated users to their specific dashboard based on role, or unauthenticated users to the login screen.
+- auth/login.php: Secure session-based authentication portal.
+- auth/register.php: Employee self-service registration portal.
+- auth/logout.php: Session termination and security cleanup.
+
+----------------------------------------------------
+B. Employee Portal (End Users)
+----------------------------------------------------
+- employee/dashboard.php: Central overview displaying ticket statistics and recent activity.
+- employee/create_request.php: Form for submitting new IT incidents with dynamic category selection and priority weighting.
+- employee/my_requests.php: History list of all tickets submitted by the logged-in employee with interactive sorting.
+- employee/request_details.php: Real-time ticket tracking interface allowing communication with the assigned agent.
+
+----------------------------------------------------
+C. Agent Portal (IT Support Staff)
+----------------------------------------------------
+- agent/dashboard.php: Performance overview showing active workload metrics and quick queue links.
+- agent/new_requests.php: FIFO incoming ticket queue of unassigned tickets awaiting acceptance.
+- agent/my_requests.php: Active assigned workload with interactive sorting (Merge Sort by date, Insertion Sort by priority).
+- agent/search.php: High-performance ticket lookup using Binary Search Tree (exact match) and Linear Search (keywords).
+- agent/request_details.php: Complete ticket resolution workbench (status updates, internal work notes, customer comments, audit trail).
+
+----------------------------------------------------
+D. Admin Portal (System Administrators)
+----------------------------------------------------
+- admin/dashboard.php: System-wide health metrics, ticket distribution, and user counts.
+- admin/assignment.php: Intelligent automated ticket assignment workbench running the Greedy Workload Balancing algorithm.
+- admin/users.php & admin/employees.php: Account lifecycle and role administration.
+- admin/agents.php: Support staff management and service capability mapping.
+- admin/services.php: Complete Service Catalog manager with tree-based service hierarchies, request types, and status toggles.
+- admin/reports.php: Performance reports and resolution turnaround metrics.
+
+----------------------------------------------------
+E. Academic Verification & Demonstration Suite
+----------------------------------------------------
+- phase2_demo.php: Dedicated memory viewer for trees and graph escalation paths.
+
+====================================================
+3. COMPLETE DATA STRUCTURES & ALGORITHMS (MAPPED TO SYLLABUS)
+====================================================
+
+---------------------------------------------------------------------------------------------------------------------
+MODULE 1: Linear Data Structures Implementation (Addressed: CLO1)
+---------------------------------------------------------------------------------------------------------------------
+1. Project Input Data:
+   - Structured records of Tickets, Services, and Users stored in memory and database.
+
+2. Singly Linked List (RequestLinkedList):
+   - Implements full pointer-based node architecture (RequestNode).
+   - Basic operations:
+     * Insert: add() appends new ticket nodes to the list.
+     * Delete: delete() traverses and unlinks a specific record node by ID.
+     * Traverse: toArray() traverses pointers sequentially from head to null.
+
+3. Stack & Queue Implemented via Linked List:
+   - LinkedListStack: LIFO structure with push(), pop(), peek(), isEmpty(). Backed by dynamic pointer nodes.
+   - LinkedListQueue: FIFO structure with enqueue(), dequeue(), isEmpty(). Backed by front/rear pointer nodes.
+   - Workflow Integration: RequestQueue handles pending ticket intake; PriorityStack calculates urgency.
+
+4. Stack for Simple Expression Handling:
+   - ExpressionEvaluator::evaluatePostfix(): Uses LinkedListStack to compute numerical SLA priority scores (e.g. "25 50 + 2 *").
+   - ExpressionEvaluator::areBracketsBalanced(): Uses LinkedListStack to validate mathematical priority and SLA formulas.
+
+---------------------------------------------------------------------------------------------------------------------
+MODULE 2: Hierarchical and Graph Structures (Addressed: CLO2)
+---------------------------------------------------------------------------------------------------------------------
+1. Binary Tree (ServiceTree):
+   - Organizes the Service Catalog into a structured hierarchical tree in memory via level-order insertion.
+
+2. Tree Traversals (All 3 Variants):
+   - In-Order Traversal (inOrder): Left -> Root -> Right (produces structured catalog order).
+   - Pre-Order Traversal (preOrder): Root -> Left -> Right (used for directory tree cloning).
+   - Post-Order Traversal (postOrder): Left -> Right -> Root (used for bottom-up dependency cleanup).
+
+3. Binary Search Tree (RequestBST):
+   - Stores ticket request numbers (e.g., "PING-2026-00001") as indexed binary search nodes.
+   - Performs exact-match searches in O(log n) time complexity, skipping half the remaining search space at every step.
+
+4. Graph Representation & Traversals (SupportGraph):
+   - Adjacency List representation of tiered support departments (Tier-1, Tier-2, Tier-3, Security).
+   - Breadth-First Search (BFS): findEscalationPath() guarantees the shortest escalation path between departments.
+   - Depth-First Search (DFS): dfs() traverses the entire support hierarchy depth-first.
+
+---------------------------------------------------------------------------------------------------------------------
+MODULE 3: Searching and Sorting Operations (Addressed: CLO2)
+---------------------------------------------------------------------------------------------------------------------
+1. Linear Search (SearchSort::linearSearch):
+   - Scans ticket subjects and descriptions line-by-line in O(n) time to match user search keywords.
+
+2. Binary Search (SearchSort::binarySearch):
+   - Operates on pre-sorted numeric ticket ID arrays in O(log n) time.
+
+3. Merge Sort (SearchSort::mergeSortDateDesc):
+   - Divide-and-conquer sorting algorithm with O(n log n) complexity.
+   - Powers the "Date Created (Newest First)" sort option on employee and agent ticket tables.
+
+4. Insertion Sort (SearchSort::insertionSortPriority):
+   - Adaptive sorting algorithm with O(n) best-case complexity.
+   - Powers the "Priority (Highest First)" sort option, pushing Critical and High tickets to the top.
+
+5. Conceptual Performance Comparison:
+   - Linear Search:   Best O(1), Avg O(n), Worst O(n), Space O(1)
+   - Binary Search:   Best O(1), Avg O(log n), Worst O(log n), Space O(1)
+   - Merge Sort:      Best O(n log n), Avg O(n log n), Worst O(n log n), Space O(n)
+   - Insertion Sort:  Best O(n), Avg O(n^2), Worst O(n^2), Space O(1)
+
+---------------------------------------------------------------------------------------------------------------------
+MODULE 4: Basic Algorithmic Problem Solving (Addressed: CLO3)
+---------------------------------------------------------------------------------------------------------------------
+1. Greedy Technique - Automated Agent Workload Balancing (AssignmentEngine::recommendAgent):
+   - Greedy Strategy: At each assignment step, the algorithm inspects all agents certified for the ticket's service category and selects the agent carrying the minimum active ticket workload.
+   - Integrated into Application Flow: Live in admin/assignment.php where administrators review recommendations and execute one-click automated assignment.
+
+2. Dynamic Programming - 0/1 Knapsack Shift Capacity Optimizer (TicketResolutionDP::optimizeDailySchedule):
+   - Problem Formulation: Given an agent's daily shift hours (capacity limit) and a set of pending tickets, each having estimated completion hours (weight) and priority value (score), determine the optimal subset of tickets that maximizes the total priority score resolved.
+   - Uses a dynamic programming table dp[i][w] to find the mathematically optimal solution in pseudo-polynomial time O(n * W), with backtracking to reconstruct the selected tickets.
+
+3. Integration & Live Verification:
+   - Demonstrates all 4 modules executing live in memory with visual outputs.
